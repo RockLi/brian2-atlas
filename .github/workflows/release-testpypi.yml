@@ -44,7 +44,7 @@ jobs:
           python -m pytest -q dev/atlas/test_release_tools.py
           python -m build --sdist --outdir dist
           python -m twine check --strict dist/*
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: release-sdist
           path: dist/*.tar.gz
@@ -76,7 +76,7 @@ jobs:
           python -m pip install cibuildwheel==4.3.5 twine
           python -m cibuildwheel --platform linux --output-dir wheelhouse source-dist/*.tar.gz
           python -m twine check --strict wheelhouse/*.whl
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: release-linux-${{ matrix.python }}
           path: wheelhouse/*.whl
@@ -111,7 +111,7 @@ jobs:
           python -m pip install cibuildwheel==4.3.5 twine
           python -m cibuildwheel --platform macos --output-dir wheelhouse source-dist/*.tar.gz
           python -m twine check --strict wheelhouse/*.whl
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: release-macos-${{ matrix.platform.arch }}-${{ matrix.python }}
           path: wheelhouse/*.whl
@@ -138,7 +138,7 @@ jobs:
         run: |
           sha256sum dist/* | tee SHA256SUMS
           cat SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: publication-checksums
           path: SHA256SUMS
@@ -181,7 +181,7 @@ jobs:
           python -m venv installed
           installed/bin/python -m pip install --index-url https://pypi.org/simple/ downloaded/*.whl
           installed/bin/python dev/atlas/test_wheel.py --report installed-testpypi.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: testpypi-validation-${{ matrix.os }}-${{ matrix.python }}
